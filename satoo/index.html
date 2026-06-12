@@ -1,0 +1,551 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SASTA SAMAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<style>
+:root {
+  --bg-prime: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --accent-ink: #000000;
+  --border-clean: rgba(0, 0, 0, 0.08);
+  --radius-premium: 16px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fluid: all 0.5s var(--ease-out-expo);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-prime);
+  color: var(--text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 24px 16px;
+    gap: 32px;
+  }
+}
+
+/* Header Grid Layout */
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  header {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.brand-wrapper, .location-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+header h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.85;
+}
+
+header h1 span.giant-s {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  text-transform: uppercase;
+  padding-right: 0.15em;
+  display: inline-block;
+  line-height: 0.7;
+  color: var(--accent-ink);
+}
+
+.location-box {
+  border: 2px solid var(--text-dark);
+  background: var(--bg-surface);
+  padding: 14px 24px;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--text-dark);
+  white-space: nowrap;
+}
+
+.location-box span {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+}
+
+/* Localized Vector Checkmark Overlays */
+.local-vector {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-decor {
+  top: -10px;
+  right: -45px;
+  width: 45px;
+  height: 45px;
+}
+
+.location-decor {
+  top: -18px;
+  left: -22px;
+  width: 38px;
+  height: 38px;
+}
+
+/* Very Small Checkmarks Inside Book Objects */
+.book-decor {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--bg-surface);
+  border-radius: 50%;
+  padding: 3px;
+  border: 1px solid var(--border-clean);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Isolated Relative Flow Runway Track Shell */
+.runway-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.runway-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  /* Exact 8-second smooth hardware accelerated kinetic entry sliding cycle */
+  animation: glideTrack 8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes glideTrack {
+  0% {
+    transform: translateX(120vw);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@media (max-width: 768px) {
+  @keyframes glideTrack {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(0px); }
+  }
+  .runway-track {
+    gap: 20px;
+  }
+}
+
+/* Book Showcase Cards Structural Grid Layout */
+.showcase-node {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-clean);
+  border-radius: var(--radius-premium);
+  display: grid;
+  grid-template-columns: 150px 240px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.04);
+  transition: var(--transition-fluid);
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .showcase-node {
+    grid-template-columns: 120px 180px;
+  }
+}
+
+.showcase-node:hover {
+  transform: translateY(-4px);
+  border-color: var(--text-dark);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.08);
+}
+
+.cover-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f1f5f9;
+}
+
+.cover-shell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.node-meta {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .node-meta {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+.meta-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.geo-label {
+  font-size: 0.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.node-title {
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pricing-block {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.sale-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.retail-price {
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.pr-trigger {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--text-dark);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition-fluid);
+}
+
+.showcase-node:hover .pr-trigger {
+  background: var(--accent-ink);
+  color: var(--bg-surface);
+  border-color: transparent;
+}
+
+/* Adaptive Checkmark Path Timing Configurations */
+.tick-path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+}
+
+.animate-tick {
+  animation: clearSignatureDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes clearSignatureDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Lightbox Modal Structures */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.lightbox-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-clean);
+  padding: 32px;
+  border-radius: var(--radius-premium);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: frameReveal 0.4s var(--ease-out-expo) forwards;
+}
+
+@keyframes frameReveal {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lightbox-frame h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.registry-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.channel-node {
+  background: var(--bg-prime);
+  border: 1px solid var(--border-clean);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.channel-node label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lightbox-frame a {
+  color: var(--text-dark);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.abort-wire {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-clean);
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: var(--transition-fluid);
+}
+
+.abort-wire:hover {
+  background: var(--bg-prime);
+  color: var(--text-dark);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+  
+  <header>
+    <!-- Brand Title Block -->
+    <div class="brand-wrapper">
+      <h1 id="brandTitle">
+        <div><span class="giant-s">S</span>A<span class="giant-s">S</span>TA</div> 
+        <div><span class="giant-s">S</span>AMAN</div>
+      </h1>
+      
+      <!-- Brand Tick Option -->
+      <svg class="local-vector brand-decor" viewBox="0 0 50 50">
+        <path class="tick-path" id="tickBrand" stroke="black" stroke-width="5" fill="none" d="M10,26 L22,38 L42,12" />
+      </svg>
+    </div>
+    
+    <!-- Location Block -->
+    <div class="location-wrapper">
+      <div class="location-box" id="originBox">
+        <span>Available in Butwal Area</span>
+      </div>
+      
+      <!-- Location Tick Option -->
+      <svg class="local-vector location-decor" viewBox="0 0 40 40">
+        <path class="tick-path" id="tickLocation" stroke="black" stroke-width="4" fill="none" d="M8,20 L16,28 L32,10" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- Horizontal Runway Mask -->
+  <div class="runway-wrapper">
+    <div class="runway-track" id="glidingTrack">
+      
+      <!-- BOOK ITEM 1 -->
+      <div class="showcase-node">
+        <!-- Small Card Tick Option -->
+        <svg class="book-decor" viewBox="0 0 24 24">
+          <path class="tick-path" id="tickBookAlpha" stroke="black" stroke-width="3.5" fill="none" d="M4,12 L9,17 L20,6" />
+        </svg>
+        
+        <div class="cover-shell">
+          <img src="21.jpg" alt="21 Lessons Book Cover">
+        </div>
+        <div class="node-meta">
+          <div class="meta-header">
+            <span class="geo-label">Butwal Catalog Low Budget</span>
+            <h2 class="node-title">21 Lessons for the 21st Century</h2>
+            <div class="pricing-block">
+              <span class="sale-price">Rs. 800</span>
+              <span class="retail-price">Rs. 1200</span>
+            </div>
+          </div>
+          <button class="pr-trigger" onclick="triggerPurchaseFlow(event)">Pull Request for Buy</button>
+        </div>
+      </div>
+
+      <!-- BOOK ITEM 2 -->
+      <div class="showcase-node">
+        <!-- Small Card Tick Option -->
+        <svg class="book-decor" viewBox="0 0 24 24">
+          <path class="tick-path" id="tickBookBeta" stroke="black" stroke-width="3.5" fill="none" d="M4,12 L9,17 L20,6" />
+        </svg>
+        
+        <div class="cover-shell">
+          <img src="nexus.png" alt="Nexus Book Cover">
+        </div>
+        <div class="node-meta">
+          <div class="meta-header">
+            <span class="geo-label">Butwal Catalog Low Budget</span>
+            <h2 class="node-title">Nexus - Yuval Noah Harari</h2>
+            <div class="pricing-block">
+              <span class="sale-price">Rs. 1000</span>
+              <span class="retail-price">Rs. 1450</span>
+            </div>
+          </div>
+          <button class="pr-trigger" onclick="triggerPurchaseFlow(event)">Pull Request for Buy</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX MODAL DIALOG -->
+<div class="lightbox-backdrop" id="modalSystem">
+  <div class="lightbox-frame">
+    <h3>Execute Merge Request</h3>
+    <div class="registry-channels">
+      <div class="channel-node">
+        <label>WhatsApp Secure Direct</label>
+        <a href="https://wa.me/9867387200" target="_blank">9867387200</a>
+      </div>
+      <div class="channel-node">
+        <label>Registry Contact Email</label>
+        <a href="mailto:justrolex.k@gmail.com">justrolex.k@gmail.com</a>
+      </div>
+    </div>
+    <button class="abort-wire" onclick="terminatePurchaseFlow()">Abort Request</button>
+  </div>
+</div>
+
+<script>
+function initSequentialFlowChain() {
+  const brandTick = document.getElementById('tickBrand');
+  const locationTick = document.getElementById('tickLocation');
+  const bookAlphaTick = document.getElementById('tickBookAlpha');
+  const bookBetaTick = document.getElementById('tickBookBeta');
+
+  // 1. Brand header checkmark animates instantly on entry
+  setTimeout(() => brandTick.classList.add('animate-tick'), 500);
+  
+  // 2. Location header checkmark animates next
+  setTimeout(() => locationTick.classList.add('animate-tick'), 1500);
+  
+  // 3. Exactly at the 8-second mark—as the book track finishes its 8-second fluid sliding 
+  // sequence—the small integrated checkmarks drop cleanly directly inside the card containers.
+  setTimeout(() => {
+    bookAlphaTick.classList.add('animate-tick');
+    bookBetaTick.classList.add('animate-tick');
+  }, 8000); 
+}
+
+window.addEventListener('DOMContentLoaded', initSequentialFlowChain);
+
+function triggerPurchaseFlow(event) {
+  if(event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  document.getElementById("modalSystem").style.display = "flex";
+}
+
+function terminatePurchaseFlow() {
+  document.getElementById("modalSystem").style.display = "none";
+}
+
+window.onclick = function(e) {
+  const backdrop = document.getElementById("modalSystem");
+  if (e.target == backdrop) {
+    backdrop.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
